@@ -1,6 +1,6 @@
 # Spectral calibration and the order of limits
 
-The main theorem fixes one Hamiltonian before the thermal mismatch tends to zero. This note gives a quantitative calibration extension around a fixed Diophantine spectrum and an explicit boundary at the harmonic spectrum. All work quantities are mean ergotropies under arbitrary cyclic unitaries on the supplied copies.
+This note fixes the preparation and normalization conventions. A single band of exchanges already suffices for one-third recovery on a small interval. The [full theorem](model.md#4-one-controller-for-the-whole-window) explains how to cover arbitrary fixed scaled intervals and higher fractions. Harmonic examples distinguish pointwise performance from one guarantee across the window.
 
 ## 1. Exact preparation contract
 
@@ -153,77 +153,23 @@ Bad approximability implies $`\kappa/u^2\le7/(uQ)`$, hence $`u\ge\kappa Q/7`$ an
 
 ## 4. The all-unitary converse survives the same calibration window
 
-The converse does not require the actual number $`{\widetilde\alpha}`$ to be irrational. It uses only the finite-scale separation inherited from the fixed nominal $`\alpha`$.
-
-Suppose, for some $`\mu\ge2`$,
+Let $`C\ge0`$ be fixed and set $`|\widetilde\alpha-\alpha|\le C\delta/\beta`$. The [entropy bound](converses.md#4-irrational-spectra-and-calibration) uses only separation of likely occupations at the **nominal** irrational spectrum. It applies even when an actual instance is rational. For $`|\alpha-p/q|\ge\kappa/q^\mu`$ it proves
 
 ```math
-|\alpha-p/q|\ge\kappa/q^\mu\qquad(p\in\mathbb Z,\ q\ge1),
+N_f(\delta;\widetilde\alpha)\ge c_1\delta^{-2/\mu}
 ```
-and allow the more general error $`|{\widetilde\alpha}-\alpha|\le c\delta`$, with fixed $`c\ge0`$. Define
+
+uniformly over this entire interval for each fixed $`0\lt f\lt1`$. The [directed cycles](directed_cycles.md) give the matching exponent at nominal irrationality exponent two, with a single permutation that works for the whole interval. Combining the two results gives
 
 ```math
-t_{\mu,c}(\delta)
-=\left[\frac{\beta\kappa}
-{2^{\mu+1}(1+\beta c)\delta}\right]^{1/\mu},
-\qquad
-d_{\mu,c}
-=2\left[\frac{\beta\kappa}
-{2^{\mu+1}(1+\beta c)}\right]^{2/\mu}.
-\qquad\text{(12)}
+\sup_{|\widetilde\alpha-\alpha|\le C\delta/\beta}
+\left|\frac{\log N_f(\delta;\widetilde\alpha)}
+{\log(1/\delta)}-1\right|\to0.
 ```
-Select the actual typical count window $`|X-np_2(\delta,{\widetilde\alpha})|\le t_{\mu,c}`$. For any two selected microstates with count differences $`(\ell,q)`$, $`q\ne0`$,
 
-```math
-\begin{aligned}
-\beta|\ell+{\widetilde\alpha}q|-\delta|q|
-&\ge\frac{\beta\kappa}{|q|^{\mu-1}}
--(1+\beta c)\delta|q|\\
-&\ge\frac{\beta\kappa}{2|q|^{\mu-1}}>0.
-\end{aligned}
-\qquad\text{(13)}
-```
-The selected spectrum is therefore ordered under the actual Hamiltonian and the actual matched state. In particular, a new exact energy degeneracy with different selected $`X`$-counts cannot occur inside this window. The passive-extension lemma and binomial tail argument in [converses.md](converses.md) apply unchanged, giving the finite inequality
+For a badly approximable nominal gap one can set $`\mu=2`$ and the cycle construction uses $`O(\delta^{-1})`$ copies. Thus the individually optimized thresholds **and** the common-controller threshold have order $`\delta^{-1}`$ there. These conclusions strengthen the single-band example in Section 3, which takes $`C=1/8`$.
 
-```math
-\boxed{\quad
-\frac{W_n(\delta;{\widetilde\alpha})}n
-\le4{\widetilde\alpha}(e^{n\delta}-1)
-\exp\!\left[-\frac{d_{\mu,c}}{n\delta^{2/\mu}}\right].
-\quad}
-\qquad\text{(14)}
-```
-For small enough $`\delta`$, $`{\widetilde\alpha}\le\alpha+1`$. In the regime $`n\delta\le1`$, the prefactor is consequently bounded by $`4(\alpha+1)(e-1)`$, uniformly in $`{\widetilde\alpha}`$. Using the uniform lower bound (4) and the same comparison with $`\delta^3`$ as in Corollary 7 of the converse note proves, for every fixed $`f>0`$,
-
-```math
-\boxed{\quad
-N_f(\delta;{\widetilde\alpha})>
-\frac{d_{\mu,c}}{3\delta^{2/\mu}\log(1/\delta)}
-\quad}
-\qquad\text{(15)}
-```
-for all sufficiently small $`\delta`$, uniformly over $`|{\widetilde\alpha}-\alpha|\le c\delta`$. The smallness threshold may depend on $`\alpha,\beta,\kappa,\mu,c,f`$, but not on the choice of actual $`{\widetilde\alpha}`$ within the interval.
-
-### Uniform calibration conclusion
-
-For a fixed irrationality-exponent-two nominal $`\alpha`$, combine (10) and (15), with $`c=1/(8\beta)`$, first for each fixed exponent slack and then let the slack tend to zero. For every fixed $`0\lt f\le1/3`$,
-
-```math
-\boxed{\quad
-\sup_{|{\widetilde\alpha}-\alpha|\le\delta/(8\beta)}
-\left|\frac{\log N_f(\delta;{\widetilde\alpha})}{\log(1/\delta)}-1\right|
-\longrightarrow0.
-\quad}
-\qquad\text{(16)}
-```
-For a badly approximable nominal spectrum the stronger uniform bounds are
-
-```math
-\frac{c_1}{\delta\log(1/\delta)}
-\lt N_f(\delta;{\widetilde\alpha})\le\frac{c_2}{\delta}.
-\qquad\text{(17)}
-```
-These statements permit a different actual $`{\widetilde\alpha}`$ at each $`\delta`$, including rational actual values. They are stronger than classifying the actual parameter as rational or irrational at one finite resolution: the relevant protection is its finite-scale proximity to one fixed Diophantine spectrum.
+The distinction matters for a nominal rational gap. The [large-block construction](typical_transport.md) works throughout that window, and the fixed rational center forces the common block to have order $`\delta^{-2}`$. A particular sequence of off-center instances may admit much smaller blocks.
 
 ## 5. Harmonic resonance: an exact two-copy boundary
 
@@ -243,7 +189,7 @@ W_2(\delta;{\widetilde\alpha}_\delta)
 =\nu\delta\,\frac{x^2}{Z_\delta^2}
 \left(e^{(1-\beta\nu)\delta}-1\right).
 \quad}
-\qquad\text{(18)}
+\qquad\text{(12)}
 ```
 Let $`Z_0=1+x+x^2`$, $`\gamma_1=x/Z_0`$, and let $`R_2`$ be the residual variance at the harmonic Gibbs state. Then
 
@@ -251,13 +197,13 @@ Let $`Z_0=1+x+x^2`$, $`\gamma_1=x/Z_0`$, and let $`R_2`$ be the residual varianc
 R_2=\frac{x^2}{Z_0(1+4x+x^2)},\qquad
 \frac{\gamma_1^2}{R_2}=1+3\gamma_1.
 ```
-Using the uniform normalization (3), (18) yields
+Using the uniform normalization (3), (12) yields
 
 ```math
 \lim_{\delta\downarrow0}
 \frac{W_2(\delta;{\widetilde\alpha}_\delta)}{2w_\infty(\delta;{\widetilde\alpha}_\delta)}
 =F_\nu:=\beta\nu(1-\beta\nu)(1+3\gamma_1)>0.
-\qquad\text{(19)}
+\qquad\text{(13)}
 ```
 Thus $`N_f(\delta;{\widetilde\alpha}_\delta)=2`$ for all sufficiently small $`\delta`$, whenever $`0\lt f\lt F_\nu`$. The equality follows because a single copy remains passive.
 
@@ -273,7 +219,7 @@ N_{1/10}(\delta;2+\delta/(8\beta))=2
 ```
 for all sufficiently small $`\delta`$, whereas the fixed harmonic spectrum $`\alpha=2`$ has the exponent-two block-size law for the same fraction. This is a nonuniform spectral limit. It is not a claim that every nonzero detuning, every sign of detuning, or every vanishing detuning rate has this effect.
 
-This comparison uses the fraction $`1/10`$, which is within the theorem's range $`0\lt f\le1/3`$; it does not assert a one-third yield within the radius $`\delta/(8\beta)`$. A one-third example is available with a wider radius of the same order: at $`\beta=1`$, choose $`\nu=1/2`$. Then $`{\widetilde\alpha}_\delta=2+\delta/2`$ and $`F_\nu=(1+3\gamma_1)/4=0.433546\ldots>1/3`$, so $`N_{1/3}(\delta;2+\delta/2)=2`$ for sufficiently small $`\delta`$.
+This example uses a target of one tenth. A one-third example is available with a wider radius of the same order: at $`\beta=1`$, choose $`\nu=1/2`$. Then $`{\widetilde\alpha}_\delta=2+\delta/2`$ and $`F_\nu=(1+3\gamma_1)/4=0.433546\ldots>1/3`$, so $`N_{1/3}(\delta;2+\delta/2)=2`$ for sufficiently small $`\delta`$.
 
 ## 6. A smaller matched harmonic detuning
 
@@ -287,8 +233,8 @@ Its finite entropy comparison uses the same actual input with effective harmonic
 
 ## 7. Operational interpretation and limits
 
-The generic exponent-one law tolerates an explicitly stated, polynomially shrinking spectral calibration window, with the state matched to each actual Hamiltonian. The rational theorem concerns a fixed commensurate spectrum; its denominator-dependent bound cannot be extended across the same calibration window without additional conditions. Known structural instability of passivity is relevant background, and the two-copy example is presented as a boundary of the theorem rather than as an independent discovery of activation.
+The generic exponent-one law tolerates an explicitly stated, polynomially shrinking spectral calibration window, with the state matched to each actual Hamiltonian. At a rational center the denominator-dependent lower bound controls the common threshold, while individual nearby systems can have much smaller thresholds. Known structural instability of passivity is relevant background, and the two-copy example is presented as a boundary of the theorem rather than as an independent discovery of activation.
 
-All quantities here are mean work. In the generic strip construction $`s_{\widetilde\alpha}\to0`$, so the probabilities of positive and negative work events become close even though their difference gives a fixed fraction of the available mean work. None of (9), (16), or (19) is a claim about a deterministic work output or a reduction in the total number of samples needed for a reliable accumulated-work signal. Nor do these results bound the arity or implementation cost of physical gates realizing the permitted global permutation.
+All quantities here are mean work. In the generic strip construction $`s_{\widetilde\alpha}\to0`$, so the probabilities of positive and negative work events become close even though their difference gives a fixed fraction of the available mean work. These mean-work statements imply no guarantee of a deterministic work output or a reduction in the total number of samples needed for a reliable accumulated-work signal. Nor do these results bound the arity or implementation cost of physical gates realizing the permitted global permutation.
 
 [Scientific guide](README.md) · [Repository overview](../README.md)
