@@ -14,7 +14,10 @@ This repository studies the minimum jointly controlled block of passive qutrits 
 - science/thermodynamic_scale.md: equal-entropy Gibbs normalization, positive residual variance and the quadratic work coefficient.
 - science/activation.md: strict first-inversion criterion and the distinction between first positive work and a fixed fraction.
 - science/achievability.md: exact type matching, uniform Gaussian strip lemma, rational one-third certificates and useful Farey approximants.
-- science/converses.md: normalized passive approximations and finite all-unitary upper bounds on extractable work.
+- science/converses.md for the inherited lattice converse and the calibrated Lipschitz likelihood extension.
+- science/symmetric_transitions.md for the sharp small-block ceiling from the two endpoint energies.
+- science/directed_cycles.md for integer steps, path tiling, exact cycle work and uniform recovery of any fixed fraction below one.
+- science/typical_transport.md for large-block disjoint exchanges, string allocation and the common rational upper bound.
 - science/calibration.md: uniform nominal calibration interval, exact preparation assumptions and harmonic order-delta two-copy boundary examples.
 - science/matched_detuning.md: exact all-unitary entropy comparison, actual-Hamiltonian normalization and the matched alpha_delta=2+nu delta^(3/2) theorem at fraction 1/10.
 
@@ -29,6 +32,7 @@ This repository studies the minimum jointly controlled block of passive qutrits 
 - references/RELATED_WORK.md: primary-source comparison and inherited ingredients.
 - references/references.bib: structured bibliographic metadata.
 - verification/README.md: execution commands, dependencies and exact-versus-numerical guarantees.
+- verification/calibrated_work.py checks path partitioning, edge work, the entropy witness and integer multiplicity margins.
 - verification/ergotropy.py: full spectral rearrangement with exact type multiplicities and certified supported orderings.
 - verification/report.md: numerical findings and their limitations.
 - verification/data/: recorded checks and selected finite-size cases.
@@ -36,11 +40,11 @@ This repository studies the minimum jointly controlled block of passive qutrits 
 
 ## Essential distinctions
 
-The main theorem fixes alpha>1, beta>0 and a recovered fraction 0<f<=1/3 before delta tends to zero. A fixed rational spectrum has the sharp threshold Theta(delta^-2), importing CWT's converse without a logarithmic loss and using QWA's one-third construction. A fixed irrationality-exponent-two spectrum has exponent one; the class has full Lebesgue measure. The badly approximable upper/lower bounds retain a logarithmic gap; the fixed-rational gap is closed by the inherited CWT theorem.
+Fix nominal alpha>1, beta>0, scaled radius C>=0 and target 0<f<1 before delta decreases to zero. The actual common upper energy is alpha+c delta/beta, |c|<=C. Every copy is a Gibbs tilt of its actual Hamiltonian in a known basis. One prescribed unitary must work on the entire interval. At C=0 this is the known-gap problem. The number of jointly controlled copies is the resource. Duration, control synthesis, preparation cost and repeated-trial reliability are outside it.
 
-The supplied state is a known diagonal Gibbs tilt of a noninteracting qutrit Hamiltonian. The optimization allows arbitrary prescribed cyclic unitaries and charges the number of jointly controlled copies. Gate arity, synthesis, time, controller resources and reliable-work specimen budgets are separate questions.
+The rational common threshold is Theta(delta^-2). Its lower bound follows from Collective-Work-Thresholds at the nominal instance. The common threshold is delta^(-1+o(1)) for nominal irrationality exponent two and Theta(delta^-1) under bad approximability. The latter lower bound holds at each actual gap separately even if it is rational.
 
-The generic calibration statement is uniform within delta/(8 beta) of a fixed nominal spectrum and requires state preparation matched to the actual Hamiltonian, with a fixed known eigenbasis. Its actual spectrum may vary with delta. Fixed-spectrum and varying-spectrum limits have different quantifiers.
+When n delta^2 tends to zero, any symmetric transition matrix has worst-case fraction at most max(0,1-4C^2)+o(1). Above the ceiling such controllers need Theta(delta^-2). Directed cycles with m strings per path guarantee any fixed positive fraction below 1-4C^2/m on the smaller irrational blocks. Equality at a positive ceiling on irrational spectra, uniform resources as f tends to one and optimal general cycle lengths remain open.
 
 First activation, a fixed recovered mean-work fraction and reliable output are distinct tasks. Numerical examples check finite-size consistency; they do not prove limiting exponents. Watrous is the sole educational anchor; the scientific account retains the primary references needed for attribution and proof dependencies.
 

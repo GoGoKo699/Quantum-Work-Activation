@@ -17,7 +17,7 @@ The sole educational anchor is **John Watrous, _The Theory of Quantum Informatio
 
 Watrous uses base-two logarithms. This repository uses natural logarithms throughout: multiply the book's entropy and relative entropy by $`\ln2`$. In this convention binary Pinsker is $`D(p\Vert q)\ge2(p_1-q_1)^2`$, and the thermodynamic identity is $`D=\beta_*w_\infty`$ without a hidden logarithm factor.
 
-The book supplies the information-theoretic foundations. This project supplies the thermodynamic model, the equal-entropy local expansion, integer occupation matching, spectral approximation and the matched-detuning comparison. The infinite-copy work endpoint and research-level imported ingredients retain their own [primary-source attribution](../references/RELATED_WORK.md). Campaioli–Pollock–Vinjanampathy's review remains a scientific reference, rather than a second educational anchor.
+The book supplies the information-theoretic foundations. This project supplies the thermodynamic model, integer occupation matching, the cycle construction and the two-endpoint comparison. The infinite-copy work endpoint and research-level imported ingredients retain their own [primary-source attribution](../references/RELATED_WORK.md). Campaioli–Pollock–Vinjanampathy's review remains a scientific reference, rather than a second educational anchor.
 
 ## 2. Start with the operation
 
@@ -268,17 +268,24 @@ W_n(\delta;\alpha)
 
 The norm is trace norm, and $`n\alpha`$ is the block Hamiltonian's spectral diameter. Since a unitary cannot extract work from $`\sigma`$, closeness to $`\sigma`$ limits what the same unitary can extract from the actual input. This comparison state is a mathematical witness; it is not a supplied catalyst or an additional state prepared by the protocol.
 
-For fixed rational spectra, the inherited CWT entropy-clipping argument strengthens this distance method: comparing the Hamiltonian with the negative logarithm of a normalized passive witness bounds total work without the extensive bandwidth factor. This removes the rational logarithmic loss. Clipping still confines modifications to unlikely occupation tails. For the relevant irrational spectra, a typical set is already correctly ordered by energy; an ordered extension supplies a passive comparison state on the whole space. Concentration bounds control the tails. These arguments explain why a few rare inversions cannot circumvent a bound on finite work fractions.
+For a fixed rational gap, the entropy method of Collective-Work-Thresholds removes that diameter factor. Write the normalized comparison law as a Gibbs weight times a likelihood correction. For an irrational center the key is to fit this correction first on **likely top counts**. There, the energy difference between distinct counts dominates the change of the correction. Extend this function of energy without steepening it. That keeps the comparison observable ordered by energy even on rare counts, and only the tails cost relative entropy. The [finite bound](../science/converses.md#4-irrational-spectra-and-calibration) removes a logarithmic loss for badly approximable spectra.
 
-Combining construction and converse gives the [main theorem](../science/model.md#4-main-theorem-one-third-mean-work-recovery). For fixed $`\alpha>1`$, $`\beta>0`$ and $`0\lt f\le1/3`$:
+### Cycles and swaps
 
-| Fixed spectrum | Bound or limiting law for $`N_f`$ |
-|---|---|
-| Reduced rational | $`c/\delta^2\le N_f\le C/\delta^2`$ |
-| Irrationality exponent two | $`\log N_f/\log(1/\delta)\to1`$ |
-| Badly approximable irrational | $`c/[\delta\log(1/\delta)]\le N_f\le C/\delta`$ |
+Suppose the gap may differ from its nominal value by up to $`C\delta/\beta`$. A controller must choose the same operation for every possible offset. A pair that exchanges occupations gains an energy difference times a population difference. An upward shift of the upper level helps the first factor but hurts the second. Balancing them at the nominal value cannot cancel the quadratic penalty at the two endpoints.
 
-The rational logarithmic exponent is two. The generic irrational exponent is one, and its hypothesis holds for almost every fixed spectrum in the Lebesgue-measure sense. It is not a theorem for every irrational number. The constants depend on the fixed spectrum, temperature and fraction. The displayed irrational logarithmic gap remains; an exponent theorem does not determine a sharp crossover constant or establish the same law for every target fraction below one.
+For instance, take $`C=1/2`$ and a golden-ratio nominal gap. If $`n\delta^2\to0`$, [symmetric transition probabilities](../science/symmetric_transitions.md) guarantee at most a vanishing fraction. Consider instead two ordered paths of four strings each. Move forward along one path, cross to the far end of the other, return along it and close the cycle.
+
+```math
+x_0\to x_1\to x_2\to x_3\to
+y_3\to y_2\to y_1\to y_0\to x_0.
+```
+
+The cross-path steps now occur twice per **eight** strings. For well-chosen steps the leading penalty becomes $`4C^2/4=1/4`$. Tiling the likely types with these [directed cycles](../science/directed_cycles.md) reaches every fixed fraction strictly below 75% on blocks of order $`\delta^{-1}`$. Ten states on each path give a limiting design value of 90%. The claim needs many cycles covering likely occupations. One isolated cycle cannot carry a macroscopic fraction of the input probability.
+
+On blocks of order $`\delta^{-2}`$ the variation of nominal energies across likely types also contains enough information to select different displacements for different strings. The [larger-block construction](../science/typical_transport.md) assigns these exchanges in advance. No measurement is made.
+
+The [main theorem](../science/model.md#4-one-controller-for-the-whole-window) applies to every fixed $`0\lt f\lt1`$ and fixed $`C\ge0`$. The common size is $`\Theta(\delta^{-2})`$ at a rational center, $`\delta^{-1+o(1)}`$ at irrationality exponent two and $`\Theta(\delta^{-1})`$ for badly approximable gaps. The middle condition holds for almost every real gap. The cost constants may depend on the chosen fraction and window.
 
 ## 8. An entropy comparison for a changing spectrum
 
@@ -311,15 +318,15 @@ For $`\epsilon=\nu\delta^{3/2}`$, the actual benchmark remains $`R_{2,\beta}\del
 
 The counted resource is the number of supplied copies belonging to one jointly controlled block. Repeating independent blocks reproduces their mean work per copy. A sequence of two-body gates that connects a large collection still uses that whole collection as its block. The count therefore does not measure gate arity, circuit depth or interaction strength. The [operation model](../science/model.md#1-state-energy-and-operations) supplies the known input and allows arbitrary prescribed cyclic unitaries; it introduces no bath, catalyst, ancillary state or feedback record. Preparation cost, control duration and controller cost are outside the optimization. A product-basis permutation has diagonal, separable endpoint states, while a particular implementation path may generate entanglement. The block-size theorem places no lower bound on entanglement generated during the control.
 
-The arithmetic distinction also has a finite-accuracy interpretation. Around a fixed nominal irrationality-exponent-two spectrum, the [calibration theorem](../science/calibration.md) allows
+The arithmetic distinction also has a finite-accuracy interpretation. Around a fixed nominal irrationality-exponent-two spectrum, the [common-controller theorem](../science/model.md#4-one-controller-for-the-whole-window) allows
 
 ```math
-|\widetilde\alpha-\alpha|\le\frac{\delta}{8\beta},\qquad
+|\widetilde\alpha-\alpha|\le C\delta/\beta,\qquad
 \rho_{\delta,\widetilde\alpha}
 \propto e^{-\beta H_{\widetilde\alpha}+\delta K}.
 ```
 
-One nominally selected permutation works throughout this interval at the stated scale. The actual state must be exactly the specified tilt for the actual Hamiltonian, with a fixed known energy basis. Independent preparation errors or unknown eigenvectors are different uncertainty models.
+For each fixed radius parameter and target, one nominally selected permutation works throughout this interval at the stated scale. The actual state must be exactly the specified tilt for the actual Hamiltonian, with a fixed known energy basis. Independent preparation errors or unknown eigenvectors are different uncertainty models.
 
 An actual spectrum in this interval can be rational. This is compatible with the fixed-rational theorem because its denominator-dependent constants need not remain uniform along a mismatch-dependent sequence. Conversely, detuning a harmonic spectrum along $`\widetilde\alpha=2+\delta/2`$ at $`\beta=1`$ permits one-third recovery with two copies for sufficiently small $`\delta`$. The [exact two-copy boundary](../science/calibration.md#5-harmonic-resonance-an-exact-two-copy-boundary) shows why the order of limits matters.
 

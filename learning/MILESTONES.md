@@ -1,6 +1,6 @@
 # Thirty milestones for quantum work activation
 
-**How large must one jointly controlled block be to recover a fixed fraction of a passive qutrit state's available mean work as that state approaches equilibrium?** This map develops the objects, mechanism, proofs and operational boundaries needed to understand the [main theorem](../science/model.md#4-main-theorem-one-third-mean-work-recovery).
+**How large must one jointly controlled block be to recover a fixed fraction of a passive qutrit state's available mean work as that state approaches equilibrium?** This map develops the objects, mechanism, proofs and operational boundaries needed to understand the [main theorem](../science/model.md#4-one-controller-for-the-whole-window).
 
 The milestones are common scientific understanding targets for any reader. Their order follows the project, and their dependencies describe how the argument fits together. The [scientific guide](../science/README.md) provides a direct specialist route to the authoritative account.
 
@@ -173,7 +173,7 @@ Keep $`\alpha`$, $`\beta`$ and the fraction $`f`$ fixed while $`\delta\downarrow
 
 **Central question.** What makes one pair of many-copy states yield positive mean work when swapped?
 
-**Understanding target.** Interpret $`\Delta=(p-q,-p,q)`$, the energy gap $`h=\alpha q-p`$, and the log-probability advantage $`s=\delta q-\beta h`$. Explain why both $`h>0`$ and $`s>0`$ are necessary and why equality in either condition gives zero work.
+**Understanding target.** Interpret $`\Delta=(p-q,-p,q)`$, the energy gap $`h=\alpha q-p`$, and the log-probability advantage $`s=\delta q-\beta h`$. For an upward displacement, explain why both $`h>0`$ and $`s>0`$ are necessary and why equality in either condition gives zero work.
 
 **Dependencies and story role.** Uses M05, M07, M10 and M12. Starts the research narrative with its elementary physical mechanism.
 
@@ -289,53 +289,53 @@ Keep $`\alpha`$, $`\beta`$ and the fraction $`f`$ fixed while $`\delta\downarrow
 
 **Source pointers.** Watrous §5.2 for relative entropy; [converses, Corollary 4a and its pinned CWT source](../science/converses.md#corollary-4a-the-inherited-sharp-rational-bound).
 
-### M23 — Ordered typical sets at irrational spectra
+### M23 — Extending the central likelihood correction
 
-**Central question.** What replaces a fixed gap floor when the product spectrum has arbitrarily small gaps?
+**Central question.** How can likely occupations control extraction when the complete spectrum has arbitrarily small gaps?
 
-**Understanding target.** Explain how a Diophantine bound protects ordering within a suitable typical count window. Understand why extending that ordered subset to a normalized passive state requires controlling both the omitted tails and normalization. Relate the resulting lower scale to the approximation exponent and its slack.
+**Understanding target.** Derive the slope bound from nominal Diophantine separation. Explain why extending the central correction as a Lipschitz function of actual energy preserves the order required by the relative-entropy bound. Use the centered tail moment to recover $`\Omega(\delta^{-2/\mu})`$.
 
-**Dependencies and story role.** Uses M10–M11 and M21. Supplies the universal lower bound that matches the irrational construction at logarithmic-exponent precision.
+**Dependencies and story role.** Uses M10–M11 and M21–M22. Extends the entropy method beyond a fixed energy lattice.
 
-**Conceptual connection.** A finite range of likely occupation differences needs finite-scale separation, even though the entire irrational spectrum has no positive gap floor.
+**Conceptual connection.** Only central count differences need arithmetic separation. The witness changes the tails without changing the central correction.
 
-**Source pointers.** [Converses, Section 4, Lemma 5, Proposition 6 and Corollary 7, Eqs. (13)–(21)](../science/converses.md#4-irrational-spectrum-an-ordered-typical-subset).
+**Source pointers.** [Irrational converse](../science/converses.md#4-irrational-spectra-and-calibration) and [calibrated lower bounds](../science/calibration.md#4-the-all-unitary-converse-survives-the-same-calibration-window).
 
-### M24 — The main theorem with its exact quantifiers
+### M24 — Nearly full recovery with disjoint exchanges
 
-**Central question.** What follows when construction and universal converse are combined?
+**Central question.** How can a controller recover 99% of the benchmark if it knows only an interval of possible gaps?
 
-**Understanding target.** State the result for fixed $`\alpha>1`$, $`\beta>0`$ and $`0\lt f\le1/3`$: the rational threshold is sharply $`\Theta(\delta^{-2})`$, while the logarithmic block exponent is one for every fixed irrationality-exponent-two spectrum. Credit CWT necessity and QWA one-third sufficiency separately. Retain the badly approximable logarithmic gap, the dependence of constants on fixed parameters, and the restriction on the recovered fraction.
+**Understanding target.** Interpret the nominal energy of a type as an offset estimate. Explain why all likely source strings fit in different destination strings, including when two types request the same destination. Bound the probability of reverse exchanges at the actual input.
 
-**Dependencies and story role.** Integrates M18, M20 and M22–M23. Establishes the complete fixed-spectrum conclusion before examining its stability and physical meaning.
+**Dependencies and story role.** Uses M07, M15–M18 and M22. Gives a universal upper bound of order $`\delta^{-2}`$ for every fixed $`0\lt f\lt1`$.
 
-**Conceptual connection.** The theorem gives a sharp rational scale and a matching irrational resource exponent; it does not require the explicit permutation to be optimal at each finite size.
+**Conceptual connection.** The conditional choice of displacement is part of a predetermined permutation. No measurement or separate controller record is needed.
 
-**Source pointers.** [Model, Section 4](../science/model.md#4-main-theorem-one-third-mean-work-recovery); [Converses, Corollary 7](../science/converses.md#corollary-7-block-size-exponents); [Converses, Section 5](../science/converses.md#5-scope-of-the-converse).
+**Source pointers.** [Typical transport](../science/typical_transport.md) and [model](../science/model.md#4-one-controller-for-the-whole-window).
 
-### M25 — One nominal protocol across a calibration interval
+### M25 — A sharp limit on symmetric transitions
 
-**Central question.** Can the same designed permutation work when the actual spectral parameter is known only to finite accuracy?
+**Central question.** What goes wrong for a pairwise protocol when two possible gaps differ by $`\delta/\beta`$?
 
-**Understanding target.** Explain the matched preparation assumption and the window $`|\widetilde\alpha-\alpha|\le\delta/(8\beta)`$. Understand why narrowing the nominal approximation interval leaves productive margins for every actual instance, and why the nominal strip center, metric and integer microstate pairing define one common protocol.
+**Understanding target.** Derive the exact work of one unordered pair and average the two endpoint contributions at $`c=\pm C`$. Track why the error can be summed over all strings. Explain the residual-variance projection and the ceiling $`\max(0,1-4C^2)`$ for $`n\delta^2\to0`$.
 
-**Dependencies and story role.** Uses M16–M20 and M24. Extends the constructive mechanism from one exact spectrum to a controlled family of instances.
+**Dependencies and story role.** Uses M03, M09–M12, M15 and M24. Shows when symmetric transitions must use the larger block scale even on an irrational spectrum.
 
-**Conceptual connection.** The approximation interval supplies a tolerance margin, while smooth population changes are smaller than the relevant occupation fluctuations.
+**Conceptual connection.** Detuning changes the energy drop and log population bias with opposite signs. The loss remains when the controller must work at both endpoints.
 
-**Source pointers.** [Calibration, Sections 1–3, Eqs. (1)–(11)](../science/calibration.md#1-exact-preparation-contract); [Achievability, Section 8](../science/achievability.md#8-interface-with-nominal-calibration-and-preparation).
+**Source pointers.** [Symmetric-transition theorem](../science/symmetric_transitions.md) and [worked comparison](ANCHOR_BRIDGE.md#cycles-and-swaps).
 
-### M26 — Uniform calibration and the order of limits
+### M26 — Directed cycles around a calibrated gap
 
-**Central question.** Why does the generic exponent survive even if an actual calibrated spectrum is rational?
+**Central question.** How can a longer permutation avoid the pairwise limit without learning the gap?
 
-**Understanding target.** Explain how finite-scale separation inherited from the fixed nominal irrational controls the actual typical set. Combine the uniform converse and construction to interpret the uniform exponent-one limit across the stated window. Distinguish a varying family of rational actual spectra from the theorem at one fixed rational spectrum.
+**Understanding target.** Use two rational approximants to form two integer steps. Follow the disjoint paths through opposite bands, count distinct strings, and explain why the leading penalty becomes $`4C^2/m`$. Relate the sum over bands to the second moment of a normal variable and choose the cycle length before taking the small-tilt limit.
 
-**Dependencies and story role.** Uses M23–M25. Completes the robustness statement with an all-unitary limitation and resolves the apparent arithmetic discontinuity.
+**Dependencies and story role.** Integrates M16–M20 and M23–M25. Completes the common-controller proof for any fixed target below one and any fixed scaled window.
 
-**Conceptual connection.** The relevant protection concerns occupation differences at the scale of the task; a rational/irrational label alone does not specify a uniform asymptotic limit.
+**Conceptual connection.** The same operation can cover rational actual values near a fixed Diophantine center. Rational lower bounds at a fixed center have different quantifiers.
 
-**Source pointers.** [Calibration, Section 4, Eqs. (12)–(17)](../science/calibration.md#4-the-all-unitary-converse-survives-the-same-calibration-window); [Interpretation, calibration and limits](../science/interpretation.md#calibration-and-the-order-of-limits).
+**Source pointers.** [Directed cycles](../science/directed_cycles.md), [theorem](../science/model.md#4-one-controller-for-the-whole-window) and [calibration](../science/calibration.md).
 
 ### M27 — A harmonic boundary visible in two copies
 
@@ -347,7 +347,7 @@ Keep $`\alpha`$, $`\beta`$ and the fraction $`f`$ fixed while $`\delta\downarrow
 
 **Conceptual connection.** Moving the Hamiltonian with the mismatch can create a useful resonance that the fixed-spectrum limit does not contain.
 
-**Source pointers.** [Calibration, Section 5, Eqs. (18)–(19)](../science/calibration.md#5-harmonic-resonance-an-exact-two-copy-boundary); [Verification, two-copy boundary](../verification/report.md#two-copy-detuning-boundary).
+**Source pointers.** [Calibration, Section 5, Eqs. (12)–(13)](../science/calibration.md#5-harmonic-resonance-an-exact-two-copy-boundary); [Verification, two-copy boundary](../verification/report.md#two-copy-detuning-boundary).
 
 ### M28 — Entropy comparison and the matched moving path
 
@@ -365,7 +365,7 @@ Keep $`\alpha`$, $`\beta`$ and the fraction $`f`$ fixed while $`\delta\downarrow
 
 **Central question.** What can the verified examples and smaller blocks establish operationally?
 
-**Understanding target.** Distinguish exact spectral ordering and multiplicities from numerical probabilities, entropy-matched benchmarks and work values. Interpret the finite sandwich and two-copy checks as consistency evidence rather than asymptotic proofs. Distinguish recovered mean-work fraction, absolute work per block and reliable total output; explain why the badly approximable construction can still need order $`\delta^{-2}`$ total specimens for a fixed mean-to-standard-deviation ratio.
+**Understanding target.** Distinguish exact spectral ordering and multiplicities from numerical probabilities, entropy-matched benchmarks and work values. Interpret the finite sandwich and two-copy checks as consistency evidence rather than asymptotic proofs. Distinguish recovered mean-work fraction, absolute work per block and reliable total output; explain why the single-band example at a badly approximable gap can still need order $`\delta^{-2}`$ total specimens for a fixed mean-to-standard-deviation ratio.
 
 **Dependencies and story role.** Uses M02, M07, M09, M20 and M24–M28. Connects the theorem and its boundary examples to reproducible finite observations and their physical scope.
 
@@ -377,12 +377,12 @@ Keep $`\alpha`$, $`\beta`$ and the fraction $`f`$ fixed while $`\delta\downarrow
 
 **Central question.** What has the project added to the established theory of collective work extraction?
 
-**Understanding target.** Give one coherent explanation joining the vanishing thermodynamic signal, useful spectral approximants, transport of typical mass and passive-state converses. Locate the sharp fixed-rational reconciliation, irrational exponent law, matched-preparation calibration and the two rigorously distinct harmonic detuning paths within prior work. Retain the irrational logarithmic gap, higher fractions, exceptional irrational spectra, absence of a full detuning crossover law, effective thresholds, broader preparation errors and implementation/reliability questions.
+**Understanding target.** Give one coherent explanation joining the vanishing thermodynamic signal, useful spectral approximants, transport of typical mass and passive-state converses. Locate the sharp fixed-rational reconciliation, irrational exponent law, matched-preparation calibration and the two rigorously distinct harmonic detuning paths within prior work. Explain why the golden ratio permits order $`\delta^{-1}`$ copies with directed cycles while symmetric transitions need order $`\delta^{-2}`$ at $`C\ge1/2`$. Keep moving targets, exceptional irrationals, exact crossover behavior and reliable output distinct from the fixed-fraction theorem.
 
 **Dependencies and story role.** Integrates M12–M29. Completes the narrative from a local inversion to a global statement about collective control, its evidence and its limits.
 
 **Conceptual connection.** Watrous supplies the majorization and entropy language; the scientific account supplies and attributes the thermodynamic endpoint, CWT necessity, QWA sufficiency, arithmetic distinction and new matched-detuning comparison.
 
-**Source pointers.** [Model, Sections 4–5](../science/model.md#4-main-theorem-one-third-mean-work-recovery); [Interpretation](../science/interpretation.md); [Related work, contribution and attribution](../references/RELATED_WORK.md#contribution-after-these-comparisons); [anchor bridge](ANCHOR_BRIDGE.md).
+**Source pointers.** [Model, Sections 4–5](../science/model.md#4-one-controller-for-the-whole-window); [Interpretation](../science/interpretation.md); [Related work, contribution and attribution](../references/RELATED_WORK.md#contribution-after-these-comparisons); [anchor bridge](ANCHOR_BRIDGE.md).
 
 [Repository overview](../README.md) · [Scientific guide](../science/README.md) · [Anchor bridge](ANCHOR_BRIDGE.md)

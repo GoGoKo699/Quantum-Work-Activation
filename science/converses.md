@@ -57,12 +57,12 @@ p_i\left[K_i-\mathbb E K-\frac{C}{V}(H_i-\mathbb E H)\right].
 ```
 The second-order relative-entropy expansion is consequently $`D(\rho_\delta\Vert\gamma_{\beta_*})=R\delta^2/2+O(\delta^3)`$. Equal entropy gives the exact identity $`D=\beta_*w_\infty`$, proving (2). Applying the same relative-entropy identity after any $`n`$-copy unitary also gives $`W_n\le n w_\infty`$.
 
-In particular, there is $`0<\delta_{\rm th}\le\beta(\alpha-1)/2`$, depending only on the fixed $`\alpha,\beta`$, such that
+In particular, there is $`0<\delta_{\mathrm{th}}\le\beta(\alpha-1)/2`$, depending only on the fixed $`\alpha,\beta`$, such that
 
 ```math
 w_\infty(\delta;\alpha)\ge m\delta^2,
 \qquad m:=\frac{R}{4\beta},\qquad
-0<\delta\le\delta_{\rm th}.
+0<\delta\le\delta_{\mathrm{th}}.
 \qquad\text{(3)}
 ```
 For $`f>0`$, set
@@ -124,15 +124,15 @@ Let $`\alpha=a/b`$ in lowest terms, with integers $`a>b\ge1`$, and set
 
 ```math
 B:=\frac{\beta}{4b},\qquad
-c_{\rm rat}:=\frac{B^2}{2},\qquad
-C_{\rm rat}:=4\alpha(1+e^B).
+c_{\mathrm{rat}}:=\frac{B^2}{2},\qquad
+C_{\mathrm{rat}}:=4\alpha(1+e^B).
 ```
 For every integer $`n\ge1`$ and $`\delta>0`$ such that $`n\delta^2\le2B`$,
 
 ```math
 \boxed{\quad
 \frac{W_n(\delta;\alpha)}{n}
-\le C_{\rm rat}\exp\!\left[-\frac{c_{\rm rat}}{n\delta^2}\right].
+\le C_{\mathrm{rat}}\exp\!\left[-\frac{c_{\mathrm{rat}}}{n\delta^2}\right].
 \quad}
 \qquad\text{(8)}
 ```
@@ -194,7 +194,7 @@ Combining (10) with Lemma 1 proves (8). No uncontrolled partition-function or no
 Define
 
 ```math
-A_{\rm rat}:=\frac{c_{\rm rat}}3
+A_{\mathrm{rat}}:=\frac{c_{\mathrm{rat}}}3
 =\frac{\beta^2}{96b^2}.
 ```
 For each fixed $`f>0`$, all sufficiently small $`\delta`$ satisfy
@@ -202,7 +202,7 @@ For each fixed $`f>0`$, all sufficiently small $`\delta`$ satisfy
 ```math
 \boxed{\quad
 N_f(\delta;\alpha)>
-\frac{A_{\rm rat}}{\delta^2\log(1/\delta)}.
+\frac{A_{\mathrm{rat}}}{\delta^2\log(1/\delta)}.
 \quad}
 \qquad\text{(11)}
 ```
@@ -210,17 +210,17 @@ One explicit sufficient smallness regime, in terms of (3), is
 
 ```math
 0<\delta\le\min\left\{
-\delta_{\rm th},\ e^{-\max\{1,B/12\}},
-\frac{fm}{2C_{\rm rat}}
+\delta_{\mathrm{th}},\ e^{-\max\{1,B/12\}},
+\frac{fm}{2C_{\mathrm{rat}}}
 \right\}.
 \qquad\text{(12)}
 ```
-Indeed every integer $`n\le A_{\rm rat}/[\delta^2\log(1/\delta)]`$ obeys the regime of Proposition 3, and its extracted fraction is at most
+Indeed every integer $`n\le A_{\mathrm{rat}}/[\delta^2\log(1/\delta)]`$ obeys the regime of Proposition 3, and its extracted fraction is at most
 
 ```math
-\frac{C_{\rm rat}}{m\delta^2}\,
+\frac{C_{\mathrm{rat}}}{m\delta^2}\,
 e^{-3\log(1/\delta)}
-=\frac{C_{\rm rat}}m\delta\le f/2.
+=\frac{C_{\mathrm{rat}}}m\delta\le f/2.
 ```
 This proves a bound on the minimum over **all** block sizes in the indicated interval; no monotonicity of $`W_n/n`$ is assumed. In particular the lower logarithmic exponent is two. A constructive $`N_f=O(\delta^{-2})`$ bound gives equality of the logarithmic exponent for every fraction covered by that construction.
 
@@ -258,151 +258,92 @@ Combine this inherited converse with this repository's [one-third type-matching 
 
 The lower bound is credited to CWT; the one-third sufficiency is credited to QWA. Corollary 4 remains a valid weaker explicit estimate, but its logarithm is not an open gap in the fixed-rational theorem. Constants depend on the fixed Hamiltonian and temperature. In particular this theorem is not applied directly to a detuning-dependent shrinking gap; the [matched-detuning comparison](matched_detuning.md) supplies the necessary separate argument.
 
-## 4. Irrational spectrum: an ordered typical subset
+The same fixed-lattice necessity applies to every fixed $`0\lt f\lt1`$. The [common construction](typical_transport.md) extends sufficiency to this entire range, including any fixed calibration radius in the scaled variable. The nominal gap itself is in the window. This is enough to force the common-controller lower bound.
 
-Fix $`\mu\ge2`$ and $`\kappa>0`$, and assume
+## 4. Irrational spectra and calibration
 
-```math
-\left|\alpha-\frac pq\right|\ge\frac{\kappa}{q^\mu}
-\quad\text{for every }p\in\mathbb Z,\ q\in\mathbb N.
-\qquad\text{(13)}
-```
-The case $`\mu=2`$ is the badly-approximable condition. For an irrational of irrationality exponent two, (13) holds for every $`\mu=2+\eta`$, with a constant $`\kappa_\eta>0`$ that can depend on $`\eta`$.
-
-### Lemma 5: passive extension without changing the selected probabilities
-
-Suppose a set $`T`$ of energy eigenvectors has no probability/energy inversion: selected probabilities are nonincreasing with their energies. Order the entire eigenbasis by increasing energy, choosing the ordering within degenerate shells so that the selected probabilities are nonincreasing. For the present tilted product distribution put
+Assume $`|\alpha-p/q|\ge\kappa/q^\mu`$ for all integers $`p`$ and positive $`q`$, with $`\mu\ge2`$. Use the actual upper level $`\widetilde\alpha=\alpha+c\delta/\beta`$ with $`|c|\le C`$ as in the [model](model.md#4-one-controller-for-the-whole-window). For any fixed $`0\lt f\lt1`$ we prove uniformly over the window
 
 ```math
-g_i=\frac{e^{-\beta E_i}}{Z_\delta^n},\qquad
-P_i=g_i e^{\delta X_i},
+N_f(\delta;\widetilde\alpha)=\Omega(\delta^{-2/\mu}).
 ```
-and define the positive, not yet normalized vector
+
+The argument also excludes a controller that is told the actual gap. Its main point is that spacing between **likely** occupations suffices. Global spacings can be much smaller and some actual energy levels can coincide.
+
+### Fit the likelihood correction on central types
+
+Let $`E`$ denote actual total energy, $`X`$ the top count, $`P`$ the matched input law on strings and $`Z=X-\mathbb E_P X`$. The input has weight proportional to $`\exp(-\beta E+\delta Z)`$. Define
 
 ```math
-v_i=\min\left\{e^{n\delta}g_i,
-\inf_{\substack{j\in T\\j\le i}}P_j\right\},
-\qquad\text{(14)}
+t=\left(\frac{\beta\kappa}{(2+C)2^\mu\delta}\right)^{1/\mu}.
 ```
-where an empty infimum is $`+\infty`$. Then $`v`$ is nonincreasing, $`v_i=P_i`$ for every $`i\in T`$, and
+
+On the set $`|Z|\le t`$, assign $`F(E)=\delta Z`$. For two such strings whose top counts differ by $`q\ne0`$, some integer $`p`$ gives the energy difference $`q\widetilde\alpha-p`$. Since $`|q|\le2t`$,
 
 ```math
-g_i\le v_i\le e^{n\delta}g_i\quad\text{for every }i.
-\qquad\text{(15)}
+\begin{aligned}
+\beta|q\widetilde\alpha-p|
+&\ge\beta\kappa/|q|^{\mu-1}-C\delta |q|\\
+&\ge2\delta|q|.
+\end{aligned}
 ```
-Both sequences in the minimum in (14) are nonincreasing. At a selected index the infimum equals $`P_i`$, and the other entry is at least $`P_i`$. Moreover, for any selected $`j\le i`$, $`P_j\ge g_j\ge g_i`$, which proves the lower bound in (15). This verifies every assertion, including before the first selected index and inside degenerate shells.
 
-Since both $`P_i,v_i`$ lie between $`g_i`$ and $`e^{n\delta}g_i`$,
+For equal top counts the assigned values coincide. Thus the assignment is single valued and $`\beta/2`$-Lipschitz on the selected energies. They form a nonempty set for small $`\delta`$ since $`t\to\infty`$. Extend to every energy by
 
 ```math
-|P_i-v_i|\le(e^{n\delta}-1)g_i
-\le(e^{n\delta}-1)P_i.
+F_0(E)=\min_{E'\ \mathrm{selected}}
+\{F(E')+(\beta/2)|E-E'|\}
 ```
-Together with agreement on $`T`$, normalization (6) therefore gives
+
+and clip $`F_0`$ to $`[-\delta t,\delta t]`$ to obtain the final $`F`$. The triangle inequality gives the same Lipschitz constant for the minimum, and clipping preserves it. The central values are unchanged because each cone majorizes the central data and its own apex realizes equality there. Clipping the count correction alone would not control its slope across small gaps outside the central set.
+
+### Turn common order into an energy bound
+
+Take the normalized witness $`\sigma\propto\exp(-\beta E+F(E))`$ and let $`K=-\log\sigma`$. Both $`K`$ and $`K-\beta E/2`$ are nondecreasing in $`E`$. As in the [fixed-lattice order argument](#corollary-4a-the-inherited-sharp-rational-bound), the same sorting permutation minimizes their expectations and the energy. Let $`P^*`$ be the decreasing rearrangement of the input probabilities in increasing energy order. Equal entropy and the common order imply
 
 ```math
-\boxed{\quad
-\left\|P-\frac{v}{\sum_jv_j}\right\|_1
-\le2(e^{n\delta}-1)\Pr_P(T^c).
-\quad}
-\qquad\text{(16)}
+\begin{aligned}
+D(P\Vert\sigma)-D(P^*\Vert\sigma)
+&=\sum_i(P_i-P_i^*)K_i\\
+&\ge (\beta/2) W_n(\delta;\widetilde\alpha).
+\end{aligned}
 ```
-The normalized vector is passive. Its normalization has not been assumed to preserve the selected values; equality on $`T`$ is used **before** normalization, and (16) bounds the full change after normalization.
 
-### Proposition 6: finite all-unitary bound
+Because relative entropy is nonnegative, it suffices to bound $`D(P\Vert\sigma)`$. The rearrangement minimizes energy over all unitaries, so this is a converse for the entire allowed class.
 
-Define
+### Pay only for the tails
+
+With $`r=F(E)-\delta Z`$, normalization gives
 
 ```math
-t_\mu(\delta)
-=\left(\frac{\beta\kappa}{2^{\mu+1}\delta}\right)^{1/\mu},\qquad
-d_\mu=2\left(\frac{\beta\kappa}{2^{\mu+1}}\right)^{2/\mu}.
+\begin{aligned}
+D(P\Vert\sigma)
+&=\log\mathbb E_P e^r-\mathbb E_P r\\
+&\le\tfrac12\mathbb E_P[r^2 e^{|r|}].
+\end{aligned}
 ```
-For every $`n\ge1`$ and $`\delta>0`$,
+
+This follows from $`\log x\le x-1`$ and the exponential remainder. The correction is zero on the central set. Elsewhere $`|r|\le2\delta|Z|\le2\delta n`$. For $`n\le t^2`$, the last bound is uniformly bounded since $`\mu\ge2`$. Integrating the binomial tail in (7) gives
 
 ```math
-\boxed{\quad
-\frac{W_n(\delta;\alpha)}n
-\le4\alpha(e^{n\delta}-1)
-\exp\!\left[-\frac{d_\mu}{n\delta^{2/\mu}}\right].
-\quad}
-\qquad\text{(17)}
+\mathbb E_P[Z^2\mathbf{1}_{|Z|>t}]
+\le(2t^2+n)e^{-2t^2/n}.
 ```
-In particular, when $`n\delta\le1`$, the prefactor is at most $`C_{\rm irr}:=4\alpha(e-1)`$.
 
-**Proof.** Under $`P`$, the count $`X`$ is binomial with mean $`nr_\delta`$. Select
+Indeed the expectation is $`t^2\Pr(|Z|>t)`$ plus the integral of $`\Pr(Z^2>u)`$ from $`t^2`$ to infinity. Combining with the [uniform positive benchmark](calibration.md#2-uniform-thermodynamic-normalization) gives a constant $`A`$ independent of the chosen instance and block such that
 
 ```math
-T=\{|X-nr_\delta|\le t_\mu(\delta)\}.
+\frac{W_n(\delta;\widetilde\alpha)}
+{n w_\infty(\delta;\widetilde\alpha)}
+\le A(1+t^2/n)e^{-2t^2/n},\qquad n\le t^2.
 ```
-For two selected microstates let $`q`$ be their difference in $`X`$, and $`\ell`$ their difference in level-1 count. If $`q=0`$, their logarithmic probability difference is exactly minus $`\beta`$ times their energy difference. Otherwise $`|q|\le2t_\mu`$, and (13) implies
 
-```math
-|\ell+\alpha q|\ge\frac{\kappa}{|q|^{\mu-1}},\qquad
-\delta|q|^\mu\le\frac{\beta\kappa}{2}.
-```
-Hence
-
-```math
-\beta|\ell+\alpha q|>\delta|q|.
-\qquad\text{(18)}
-```
-The sign of $`-\beta(\ell+\alpha q)+\delta q`$ is opposite to that of the energy difference. The selected spectrum has no inversion. Lemma 5 applies, while (7) gives
-
-```math
-\Pr_P(T^c)\le2e^{-2t_\mu(\delta)^2/n}
-=2e^{-d_\mu/(n\delta^{2/\mu})}.
-```
-Lemma 1 and (16) prove (17). The argument is valid even if $`T`$ covers every possible count, in which case the state itself is passive and its work is zero. $`\square`$
-
-### Corollary 7: block-size exponents
-
-Let $`A_\mu=d_\mu/3`$. For every fixed $`f>0`$, all sufficiently small $`\delta`$ satisfy
-
-```math
-\boxed{\quad
-N_f(\delta;\alpha)>
-\frac{A_\mu}{\delta^{2/\mu}\log(1/\delta)}.
-\quad}
-\qquad\text{(19)}
-```
-A sufficient regime is
-
-```math
-0<\delta\le\min\left\{
-\delta_{\rm th},\ e^{-\max\{1,A_\mu\}},
-\frac{fm}{2C_{\rm irr}}
-\right\}.
-\qquad\text{(20)}
-```
-For the block sizes in (19),
-
-```math
-n\delta\le\frac{A_\mu\delta^{1-2/\mu}}{\log(1/\delta)}\le1,
-```
-and (17), divided by (3), bounds the extracted fraction by $`(C_{\rm irr}/m)\delta\le f/2`$. As in the rational proof, this is uniform over every smaller integer block size.
-
-For a badly approximable spectrum, $`\mu=2`$ gives
-
-```math
-A_2=\frac{\beta\kappa}{12},\qquad
-N_f(\delta;\alpha)>
-\frac{\beta\kappa}{12\delta\log(1/\delta)}.
-\qquad\text{(21)}
-```
-For an irrationality-exponent-two spectrum, applying (19) separately for each $`\eta>0`$ yields
-
-```math
-\liminf_{\delta\downarrow0}
-\frac{\log N_f(\delta;\alpha)}{\log(1/\delta)}
-\ge\frac{2}{2+\eta}.
-```
-Taking the supremum over $`\eta>0`$ gives a lower logarithmic exponent of one. Combining this with a fixed-fraction constructive bound $`N_f\le C_\varepsilon\delta^{-1-2\varepsilon}`$, valid for every $`\varepsilon>0`$ with the **same allowed fraction** $`f`$, proves exponent one. No constant $`\kappa_\eta`$ uniform in $`\eta`$ is required, and the limits in $`\eta`$ and $`\delta`$ are not interchanged.
+Choose a small fixed $`b>0`$ so that the right hand side stays below $`f`$ for all $`n\le b t^2`$. This proves the claimed power bound without a logarithmic loss. No monotonicity of work per copy was assumed.
 
 ## 5. Scope of the converse
 
-The fixed-spectrum statements keep $`\alpha`$ fixed before $`\delta`$ tends to zero. The rational constant depends on its denominator $`b`$; a sequence of rational numbers with growing denominators is not covered uniformly by the rational exponent-two statement. The irrational constants likewise refer to a fixed nominal spectrum. A controlled, uniform extension to an $`O(\delta)`$ neighborhood of a fixed Diophantine spectrum is proved in [calibration analysis](calibration.md).
+For badly approximable nominal gaps set $`\mu=2`$. The lower bound then matches the [cycle construction](directed_cycles.md) up to constants. With exponent two alone, take $`\mu=2+\eta`$ separately for each $`\eta>0`$ and pass to logarithmic exponents before taking $`\eta`$ small. The constants need not be uniform in that last limit.
 
-The logarithms in the trace-distance estimates (11), (19), and (21) come from converting a passive-state distance into a bound relative to $`w_\infty=\Theta(\delta^2)`$. The imported entropy estimate in Corollary 4a removes this loss for fixed rational spectra. The stated irrational gap remains, and none of these results establishes a sharp crossover constant or a complete detuning crossover law.
+The rational lower bound uses a fixed lattice at the nominal instance. The [moving harmonic examples](calibration.md#5-harmonic-resonance-an-exact-two-copy-boundary) show why its scope differs from the uniform pointwise lower bound proved here for Diophantine nominal gaps.
 
 [Scientific guide](README.md) · [Repository overview](../README.md)

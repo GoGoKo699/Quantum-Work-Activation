@@ -2,7 +2,7 @@
 
 A passive state has no extractable work under a cyclic unitary acting on one copy. Several copies can nevertheless yield work. The question here is how many copies must belong to the same controlled block to recover a fixed fraction of the asymptotic mean work when the state approaches equilibrium.
 
-The single-copy state and Hamiltonian are known. The resource being counted is the population of a jointly processed block. This model is the standard ergotropy setting of [Allahverdyan, Balian and Nieuwenhuizen](../references/RELATED_WORK.md#ergotropy) and [Alicki and Fannes](../references/RELATED_WORK.md#asymptotic-work).
+First take the state and Hamiltonian as known. Section 4 then allows a common unknown offset in the upper energy. The resource being counted is the population of a jointly processed block. This model is the standard ergotropy setting of [Allahverdyan, Balian and Nieuwenhuizen](../references/RELATED_WORK.md#ergotropy) and [Alicki and Fannes](../references/RELATED_WORK.md#asymptotic-work).
 
 ## 1. State, energy and operations
 
@@ -26,7 +26,7 @@ On $`n`$ copies, the Hamiltonian is the noninteracting sum
 ```math
 H_\alpha^{(n)}=\sum_{j=1}^{n}H_{\alpha,j}.
 ```
-A protocol is an arbitrary prescribed unitary on these $`n`$ systems. Equivalently, an external driving term may act during a finite interval and vanish at both endpoints. There is no thermal bath, catalyst, ancillary state or feedback record in the optimization. Preparation and classical knowledge of the input are supplied. The duration, circuit complexity and physical controller are outside the charged block-size resource.
+A protocol is an arbitrary prescribed unitary on these $`n`$ systems. Equivalently, an external driving term may act during a finite interval and vanish at both endpoints. There is no thermal bath, catalyst, ancillary state or feedback record in the optimization. Preparation is supplied. For a known spectrum the controller knows the input. In a calibration window it knows the family and the basis. The duration, circuit complexity and physical controller are outside the charged block-size resource.
 
 The ergotropy is
 
@@ -37,7 +37,7 @@ W_n(\delta;\alpha)
 U\,\rho_{\delta,\alpha}^{\otimes n}\,U^\dagger\,H_\alpha^{(n)}
 ].
 ```
-It is an average energy decrease. The input is diagonal, so a permutation of energy eigenstates attains the optimum. The lower bounds nevertheless apply to every unitary, including coherent operations.
+It is an average energy decrease. At a known gap the input is diagonal, so a permutation of energy eigenstates attains the optimum. The lower bounds nevertheless apply to every unitary, including coherent operations.
 
 ## 2. The benchmark and block-size resource
 
@@ -101,65 +101,50 @@ The stronger badly approximable condition is the existence of $`\kappa>0`$ such 
 ```
 for all $`p,q`$. Quadratic irrationals, including the golden ratio, satisfy it.
 
-## 4. Main theorem: one-third mean-work recovery
+## 4. One controller for the whole window
 
-Fix $`\alpha>1`$, $`\beta>0`$, and $`0\lt f\le1/3`$. All limits below take $`\delta\downarrow0`$ with these quantities fixed.
-
-**Rational spectrum.** If $`\alpha=a/b`$ is reduced, there are positive constants $`c,C,\delta_0`$ such that
+Fix nominal $`\alpha>1`$, $`\beta>0`$, $`C\ge0`$ and $`0\lt f\lt1`$. The actual gap and input are
 
 ```math
-\frac{c}{\delta^2}
-\le N_f(\delta;\alpha)
-\le \frac{C}{\delta^2},
-\qquad 0<\delta<\delta_0.
+\widetilde\alpha=\alpha+c\delta/\beta,\qquad
+|c|\le C,\qquad \rho_{\delta,\widetilde\alpha}^{\otimes n}.
 ```
-The lower bound is inherited from [Collective-Work-Thresholds](converses.md#corollary-4a-the-inherited-sharp-rational-bound); the upper bound is this repository's [one-third construction](achievability.md#5-rational-spectra-a-uniform-one-third-fraction). Their combination is $`N_f=\Theta(\delta^{-2})`$. In particular,
+
+The same unknown $`c`$ applies to every copy. Preparation is exactly matched to the actual Hamiltonian. The eigenbasis is fixed and known. Define $`W_c(U)`$ by the actual mean energy decrease under a single specified unitary and $`w_c=w_\infty(\delta;\widetilde\alpha)`$. The common block threshold is
 
 ```math
-\lim_{\delta\downarrow0}
-\frac{\log N_f(\delta;\alpha)}{\log(1/\delta)}=2.
+N_f^{(C)}
+=\min\{n:\exists U\ \forall |c|\le C,\ W_c(U)\ge f n w_c\}.
 ```
-**Generic irrational spectrum.** If $`\alpha`$ has irrationality exponent two, then
 
-```math
-\lim_{\delta\downarrow0}
-\frac{\log N_f(\delta;\alpha)}{\log(1/\delta)}=1.
-```
-Equivalently, for every $`\epsilon>0`$, all sufficiently small $`\delta`$ satisfy
+The unitary may depend on all fixed parameters and $`\delta`$. It must be the same matrix in the known product basis throughout the window. This is an ideal unitary access assumption. We do not claim a common laboratory pulse that implements it without knowing the gap. At $`C=0`$ the threshold reduces to $`N_f(\delta;\alpha)`$. With nonzero uncertainty, optimizing independently at each gap would allow more information.
 
-```math
-\delta^{-1+\epsilon}\le N_f(\delta;\alpha)
-\le\delta^{-1-\epsilon}.
-```
-**Badly approximable spectrum.** Under the stronger condition, positive constants $`c,C,\delta_0`$ give
+**Theorem.** As $`\delta\downarrow0`$ with the above choices fixed,
 
-```math
-\frac{c}{\delta\log(1/\delta)}
-\le N_f(\delta;\alpha)
-\le\frac{C}{\delta},
-\qquad 0<\delta<\delta_0.
-```
-Constants depend on the fixed spectrum, temperature and fraction. In the generic case they may also depend on the exponent slack. The rational bounds match up to constants. The irrational statements determine logarithmic exponents; their displayed logarithmic gaps are retained.
+| Nominal condition | Common threshold |
+|---|---|
+| Rational | $`N_f^{(C)}=\Theta(\delta^{-2})`$ |
+| Irrationality exponent two | $`N_f^{(C)}=\delta^{-1+o(1)}`$ |
+| Badly approximable | $`N_f^{(C)}=\Theta(\delta^{-1})`$ |
+
+The middle statement means that $`\log N_f^{(C)}/\log(1/\delta)\to1`$. Constants may depend on the nominal gap, temperature, fraction, window and any fixed exponent slack. A family of predetermined permutations suffices. The lower bounds allow arbitrary unitaries.
 
 ### Proof route
 
-The [construction](achievability.md) pairs a nonvanishing amount of probability in translated occupation classes. An explicit Gaussian overlap bound makes one-third recovery sufficient for the theorem. Rational spectra use their first nonzero many-copy energy gap. Generic spectra use rational approximations in an interval that balances the energy gain and population inversion.
+* For every nominal gap the [large-block construction](typical_transport.md) fits all likely source strings into larger destination types. This gives the rational upper bound. The instance $`c=0`$ and the [fixed-lattice converse](converses.md#corollary-4a-the-inherited-sharp-rational-bound) from Collective-Work-Thresholds give the lower bound.
+* At nominal irrationality exponent two the [directed cycles](directed_cycles.md) give $`O_\epsilon(\delta^{-1-2\epsilon})`$ copies for every fixed $`0\lt\epsilon\lt1/2`$. The [entropy converse](converses.md#4-irrational-spectra-and-calibration) gives $`\Omega_\eta(\delta^{-2/(2+\eta)})`$ for each $`\eta>0`$, even at each actual gap separately. Send the two slacks to zero after taking logarithmic limits. Bad approximability permits both slacks to be zero in the power bounds themselves.
+* The [single-band construction](achievability.md) gives an explicit one-third example. Its local probability estimate, occupation geometry and Farey lemma enter the multi-band proof.
 
-The [converses](converses.md) compare the full product input with passive states. For fixed rational spectra, the inherited CWT relative-entropy clipping estimate removes an extensive bandwidth factor and gives a sharp lower block scale; the older trace-distance estimate remains a valid weaker bound. Irrational spectra permit an ordered extension of a typical set. These arguments cover the optimum over all unitaries.
+## 5. The cost of symmetric transitions
 
-## 5. Calibration statement and limits
+Suppose the full transition probabilities satisfy $`|\langle j|U|i\rangle|^2=|\langle i|U|j\rangle|^2`$. This includes permutations made of disjoint pairs and fixed points. Write $`s_C=\max\{0,1-4C^2\}`$.
 
-The [calibration result](calibration.md) gives a uniform version of the exponent-one law around a nominal irrationality-exponent-two spectrum. The actual spectrum and its prepared state may vary with $`\delta`$, provided
+* For $`f>s_C`$ the minimum block under this restriction is $`\Theta(\delta^{-2})`$ for every nominal gap. The [endpoint bound](symmetric_transitions.md) proves necessity and the [large-block exchanges](typical_transport.md) suffice.
+* For $`0\lt f\lt s_C`$ symmetric transitions attain the same block orders as in Section 4. Use [cycles of length two](directed_cycles.md) in the irrational cases. Equality at a positive ceiling is left open in the irrational cases.
 
-```math
-|\widetilde\alpha-\alpha|\le\frac{\delta}{8\beta},
-\qquad
-\rho_{\delta,\widetilde\alpha}
-\propto \exp(-\beta H_{\widetilde\alpha}+\delta K).
-```
-The fraction $`0\lt f\le1/3`$ remains fixed. This matched preparation condition is part of the result.
+Thus at $`C\ge1/2`$ and nominal golden ratio, directed cycles reduce the required size from order $`\delta^{-2}`$ to order $`\delta^{-1}`$ for **every** fixed fraction in the theorem.
 
-The rational theorem is a fixed-spectrum statement. An explicit two-copy detuning example in the same account shows why its lower bound cannot be extended indiscriminately to shrinking neighborhoods of a harmonic spectrum.
+The [calibration examples](calibration.md) illustrate the distinction between a guarantee over an interval and the optimum at a particular moving gap. A nominal rational lower bound need not hold at each nearby gap.
 
 ## 6. A matched path near the harmonic point
 

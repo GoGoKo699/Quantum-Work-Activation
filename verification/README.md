@@ -7,6 +7,23 @@
 ```
 It solves the spectral rearrangement problem. It does not evaluate only the particular swaps used in an achievability proof.
 
+## Calibrated controllers
+
+Use Python 3.11 or later with only the standard library.
+
+```bash
+python verification/calibrated_work.py
+```
+
+The script checks the following parts of the proofs.
+
+* [Cycle work](../science/directed_cycles.md). For 18 cases it sums actual energy drops weighted by probabilities relative to the first string, using 65-digit decimal arithmetic. Integer steps with $`q=10^8`$ give a local example close to the two limiting slopes. Agreement with the exact cycle formula is tested to absolute tolerance $`10^{-50}`$. For $`m=80`$ and $`c=\pm1`$ the rescaled cycle work is about 0.95 and disjoint exchanges on those same strings give about −3. The rescaling divides by $`m(\delta q)^2`$ after factoring out the first string probability. These are local coefficients, **not** fractions of an entire block's benchmark. The finite-step comparison tolerance is $`3\times10^{-6}`$.
+* [Path allocation](../science/directed_cycles.md#2-pairing-bands-and-fitting-paths). Independent assignment from each point agrees with forward construction of 3,150 disjoint whole paths in a bounded integer grid.
+* [Likelihood extension](../science/converses.md#4-irrational-spectra-and-calibration). At the golden ratio, $`n=48`$ and $`\delta=0.01`$, the central fit and the order of the comparison observable hold over all 1,225 types to tolerance $`10^{-12}`$.
+* [Large-block exchanges](../science/typical_transport.md). At three rounded mean types the ratio of integer multiplicities is checked by exact cancelled factorial products. Nominal parameters and reported logarithms use floating point.
+
+Successful execution ends with `Calibrated work checks passed.` These tests cover selected components. Uniform coverage of typical probability and the limiting block laws rely on the analytic arguments.
+
 ## Reproduce
 
 Python 3.11 or later and NumPy are sufficient for the numerical calculation. The recorded run used Python 3.12.14 and NumPy 2.3.5. The optional figure also needs Matplotlib.

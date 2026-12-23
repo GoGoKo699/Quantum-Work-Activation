@@ -9,13 +9,13 @@ An occupation type records how many copies occupy each of the three levels. Movi
 ```math
 \Delta=(p-q,-p,q)
 ```
-changes their energy by $`h=\alpha q-p`$ and their log probability per microstate by $`s=\delta q-\beta h`$. Both must be positive for the swap to extract work. A useful displacement therefore balances the energy gap against the small departure from equilibrium.
+changes their energy by $`h=\alpha q-p`$ and their log probability per microstate by $`s=\delta q-\beta h`$. After orientation, both must be positive for the swap to extract work. A useful displacement therefore balances the energy gap against the small departure from equilibrium.
 
 For a fixed rational spectrum $`\alpha=a/b`$, every nonzero energy gap is at least $`1/b`$. A population inversion across such a gap needs $`q`$ of order $`\delta^{-1}`$. For a generic irrational spectrum, a useful approximation can have $`h`$ of order $`\delta q`$ already at denominators whose logarithmic exponent is one half. The [Farey argument](achievability.md#6-useful-rational-approximants) finds approximants in a whole interval of useful errors, so the conclusion does not depend on an isolated exceptionally small gap.
 
 The displacement also has to pass through configurations with appreciable probability. Occupation fluctuations have width of order $`\sqrt n`$. To shift typical mass by a vector of size $`q`$, the construction uses $`n`$ of order $`q^2`$. This squares the denominator scale: exponent two for rational spectra, exponent one for generic irrational spectra. The [Gaussian strip proof](achievability.md#3-a-uniform-gaussian-limit-for-the-matched-mass) makes this reasoning quantitative and certifies a common recovered fraction of one third.
 
-This picture alone is a construction. The [all-unitary bounds](converses.md) supply the necessary converse. For fixed rational spectra the inherited CWT entropy-clipping bound excludes the whole window $`n\delta^2\to0`$ and matches the construction up to constants. For the stated irrational spectra the passive typical-set bound matches the logarithmic exponent; its logarithmic gap remains. None of these bounds determines a sharp crossover constant.
+This picture alone is a construction. The [all-unitary bounds](converses.md) supply the necessary converse. For fixed rational spectra the inherited CWT entropy-clipping bound excludes the whole window $`n\delta^2\to0`$ and matches the construction up to constants. For irrational spectra a Lipschitz extension of the likelihood correction retains the energy order outside the likely set. This gives the matching exponent and, under bad approximability, matching orders without a logarithmic loss. None of these bounds determines a sharp crossover constant.
 
 ## Work fraction and absolute output
 
@@ -32,7 +32,7 @@ The [first-activation criterion](activation.md) needs only one inverted pair. It
 
 For the diagonal input and a permutation protocol, two projective energy measurements would assign an extracted-work random variable $`X`$. This is a way to describe the work distribution; the extraction protocol itself does not perform or use those measurements.
 
-Let $`M`$ be the probability mass of paired lower-energy microstates in the exact construction. Their paired upper-energy partners have total probability $`e^sM`$. Then
+Consider the [single-band example](achievability.md) with one displacement, and let $`M`$ be the probability mass of paired lower-energy microstates. Their paired upper-energy partners have total probability $`e^sM`$. Then
 
 ```math
 \Pr(X=h)=e^sM,\qquad
@@ -56,7 +56,9 @@ The connection to [collective work-concentration results](../references/RELATED_
 
 The fixed-spectrum theorem compares limits taken at different fixed Hamiltonians. Its rational constants depend on the denominator. It cannot be applied uniformly to rational approximations whose denominators themselves grow as $`\delta`$ shrinks.
 
-The [calibration theorem](calibration.md) makes a positive finite-accuracy statement around a fixed nominal irrationality-exponent-two spectrum. If the actual value lies within $`\delta/(8\beta)`$, the same nominal permutation has enough margin to retain one-third recovery at the stated scale. Its all-unitary converse is also uniform there. The actual value may be rational; that causes no contradiction with a theorem that keeps each rational spectrum fixed before taking the limit.
+The [common-controller theorem](model.md#4-one-controller-for-the-whole-window) covers every fixed scaled radius $`C`$. For nominal irrationality exponent two, the relevant block has $`n\delta^2\to0`$. The displacement of the actual mean across the window is then negligible compared with the width of the occupation distribution. At that scale the [symmetric-transition bound](symmetric_transitions.md) forces a penalty of $`4C^2`$ in the achievable fraction up to its cutoff at zero. The [directed cycle](directed_cycles.md) follows two paths through adjacent types and crosses between them only at the ends. Its leading penalty is $`4C^2/m`$ with $`m`$ states on each path. The leading work comes from a whole cycle and can include steps that increase energy.
+
+At order $`\delta^{-2}`$ the mean shift can instead be comparable to typical fluctuations. The [universal exchange construction](typical_transport.md) assigns different displacements to different nominal energies. This uses only a fixed permutation and works for every nominal gap.
 
 The preparation condition matters: every actual instance is exactly the specified Gibbs tilt for its actual Hamiltonian, with the same known basis. Arbitrary population errors, correlations or eigenvector uncertainty are not included.
 
@@ -65,7 +67,7 @@ Near the harmonic value, a different limit can occur. The exact two-copy example
 ```math
 \widetilde\alpha=2+\frac{\delta}{8\beta}
 ```
-has $`N_{1/10}=2`$ for all sufficiently small $`\delta`$, despite lying in a window of the same radius. For $`\beta=1`$, the wider but still order-$`\delta`$ detuning $`\widetilde\alpha=2+\delta/2`$ gives $`N_{1/3}=2`$. These statements refer to the explicit detuning families, not all nearby spectra.
+has $`N_{1/10}=2`$ for all sufficiently small $`\delta`$, even though the nominal center itself requires a much larger block. For $`\beta=1`$, the wider but still order-$`\delta`$ detuning $`\widetilde\alpha=2+\delta/2`$ gives $`N_{1/3}=2`$. These statements refer to the explicit detuning families, not all nearby spectra.
 
 A smaller harmonic detuning has a different rigorously checked consequence. For the matched family $`\alpha_\delta=2+\nu\delta^{3/2}`$, fixed $`\beta,\nu>0`$, the [entropy comparison](matched_detuning.md) gives $`N_{1/10}=\Theta(\delta^{-2})`$. The actual input equals the harmonic input at $`t=\delta-\beta\nu\delta^{3/2}`$, but their work benchmarks differ. Their ratio tends to one, and the normalized comparison error is $`O(\sqrt\delta)`$ uniformly in block size. Two copies already yield positive work on this path, yet their recovered fraction tends to zero. This preserves both the fixed-rational useful-work scale and the order-$`\delta`$ two-copy counterexample without inferring a full crossover law.
 
@@ -73,9 +75,9 @@ A smaller harmonic detuning has a different rigorously checked consequence. For 
 
 The stated result leaves several distinct questions:
 
-- **Subleading irrational block scales.** The badly approximable lower and upper bounds differ by a logarithm; the fixed-rational logarithmic loss is removed by the inherited CWT converse. Optimal prefactors and the remaining irrational gap are open.
+- **Sharp costs.** At a positive symmetric-transition ceiling the optimum size for exact equality is open for the irrational cases. The optimal block prefactors and the shortest sufficient directed cycles are also open.
 - **A full detuning crossover.** The entropy comparison settles the specified order-$`\delta^{3/2}`$ path, and the exact two-copy example settles a contrasting order-$`\delta`$ path. They do not classify every detuning rate or provide a crossover function.
-- **Higher fractions.** The constructive argument proves a common target of one third. It does not establish the same exponent at every fraction below one or in a limit where the target tends to one.
+- **Moving targets.** Every fixed fraction below one is covered. The proofs do not give uniform cost as the target tends to one or the scaled uncertainty grows.
 - **Other arithmetic classes.** Exceptionally well approximable irrationals require a separate analysis; the generic theorem does not cover every irrational.
 - **Effective finite-size thresholds.** The exact finite matching formula is available, but the Gaussian-limit proof does not optimize a usable numerical mismatch threshold for its one-third guarantee.
 - **Broader preparation uncertainty.** The calibrated result assumes the matched state family. More general preparation errors need their own resource and error definitions.

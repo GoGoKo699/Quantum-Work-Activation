@@ -1,6 +1,6 @@
 # A finite work fraction from typical occupation classes
 
-This note proves the constructive bounds for the near-equilibrium qutrit model. In particular, the common target fraction can be chosen to be **one third**, for every fixed inverse temperature and every spectrum covered by the corresponding theorem. The proof does not rely on a numerical estimate of an unspecified small constant.
+This note proves explicit single-band bounds for the near-equilibrium qutrit model. The [directed cycles](directed_cycles.md) use its local occupation estimate and Farey lemma. In particular, the common target fraction can be chosen to be **one third**, for every fixed inverse temperature and every spectrum covered by the corresponding theorem. The proof does not rely on a numerical estimate of an unspecified small constant.
 
 The charged resource is the number of copies processed in one joint batch. An arbitrary predetermined cyclic unitary on that batch is allowed. No bath, catalyst, refreshed ancilla, postselection, or measurement record is introduced. The construction is a permutation of energy eigenstates, and work denotes its mean energy decrease. No claim about efficient circuit synthesis, physical gate arity, controller cost, or reliable single-run work follows from the bounds below.
 
@@ -576,7 +576,7 @@ The exponential estimates used here and in (18)--(22) follow directly from the e
 
 The finite permutation and its work identity are exact. The one-third guarantee is asymptotic in $`\delta`$: for each fixed spectrum and temperature, it holds beyond a finite threshold supplied by the uniform limit argument. This note does not supply a practical numerical value for that threshold or an optimal constant multiplying the batch size.
 
-The Gaussian strip supplies a rigorous common fraction of one third. Convergence to unit yield at these batch scales is not established and is not needed for the minimum-batch exponent at the stated fraction.
+The Gaussian strip supplies a rigorous common fraction of one third. The [directed cycles](directed_cycles.md) and [larger-block exchanges](typical_transport.md) extend sufficiency to every fixed fraction below one. Their costs need not be uniform as the target approaches one.
 
 The result is about finite mean work from typical probability mass. Its work distribution still has positive and negative jumps. Any statement about reliability, fluctuation suppression, total copies over repeated batches, or implementable control depth requires its own resource model and proof.
 

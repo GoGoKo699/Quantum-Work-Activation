@@ -1,91 +1,80 @@
 # Quantum Work Activation
 
-## How many systems must be controlled together to recover useful work?
+**Can a single controller extract nearly all the available mean work when the energy levels are uncertain?** For a passive three-level system close to equilibrium, the answer depends on how many copies the controller can couple. It also depends on whether the controller exchanges pairs of states or moves probability around longer cycles.
 
-A passive quantum state cannot release work under cyclic driving on one copy. Several copies can release work, but the first active block can exploit only extremely unlikely configurations. This project asks how large a jointly controlled block must be to recover a fixed fraction of the available **average work** as a passive state approaches thermal equilibrium.
-
-For the three-level family
+Take identical qutrits with a known energy basis, temperature parameter $`\beta>0`$ and nominal upper level $`\alpha>1`$. The actual level $`\widetilde\alpha`$ is common to all copies. Each copy is prepared in a tilted Gibbs state of its **actual** Hamiltonian,
 
 ```math
-H_\alpha=\mathrm{diag}(0,1,\alpha),\qquad
-\rho_{\delta,\alpha}\propto
-e^{-\beta H_\alpha+\delta\mathrm{diag}(0,0,1)},
-\qquad \delta\downarrow0^+,
+H=\mathrm{diag}(0,1,\widetilde\alpha),\qquad
+\rho\propto e^{-\beta H+\delta K},
+\qquad K=\mathrm{diag}(0,0,1).
 ```
-the available work per copy is proportional to $`\delta^2`$. Nevertheless, the required block size has a different exponent for rational and generic irrational level spacings. The main result applies to **every fixed recovered fraction $`0\lt f\le1/3`$**.
 
-| Fixed spectrum | Bounds on the minimum block $`N_f`$ | Logarithmic exponent |
-|---|---|---|
-| Rational $`\alpha>1`$ | $`c/\delta^2\le N_f\le C/\delta^2`$ | 2 |
-| Irrationality exponent two; includes almost every fixed $`\alpha`$ | $`N_f=\delta^{-1+o(1)}`$ | 1 |
-| Badly approximable $`\alpha`$, including quadratic irrationals | $`c/[\delta\log(1/\delta)]\le N_f\le C/\delta`$ | 1 |
+As $`\delta\downarrow0`$, the available work per copy is proportional to $`\delta^2`$. Choose any fixed fraction $`0\lt f\lt1`$ of that work, for instance 99%. One unitary must reach the target for every actual gap satisfying $`|\widetilde\alpha-\alpha|\le C\delta/\beta`$, with any fixed $`C\ge0`$. The case $`C=0`$ means exact calibration.
 
-Here $`N_f`$ is the smallest number of copies on which one unitary can extract at least $`f`$ times that block's asymptotic work benchmark. The constants depend on the fixed spectrum, inverse temperature and fraction. The badly approximable bounds retain a logarithmic gap; the fixed-rational law is sharp up to constants. The [model and main theorem](science/model.md) give the full quantifiers.
+## How many copies must interact?
 
-The exponent-one result also holds uniformly in the calibration window
+The [main theorem](science/model.md#4-one-controller-for-the-whole-window) gives the smallest jointly controlled block up to the precision shown.
+
+| Nominal spectrum | Minimum block size |
+|---|---|
+| Rational | $`\Theta(\delta^{-2})`$ |
+| Irrationality exponent two, including almost every real gap | $`\delta^{-1+o(1)}`$ |
+| Badly approximable, including the golden ratio | $`\Theta(\delta^{-1})`$ |
+
+At $`C=1/2`$ pairwise exchanges lose their small-block advantage for every positive fixed fraction. At and above this value, any single round of disjoint swaps needs $`\Theta(\delta^{-2})`$ copies even for the golden ratio. Directed cycles still need only $`\Theta(\delta^{-1})`$ there. The lower bound covers every unitary whose forward and reverse transition probabilities agree in the product energy basis. A sequence of overlapping swaps can implement a directed cycle and need not satisfy that symmetry.
+
+More precisely, when $`n\delta^2\to0`$ the worst-case fraction for symmetric transitions is at most
 
 ```math
-|\widetilde\alpha-\alpha|\le\frac{\delta}{8\beta},
+\max\{0,1-4C^2\}+o(1).
 ```
-around a nominal irrationality-exponent-two spectrum, provided the input is the specified Gibbs tilt of the **actual** Hamiltonian. One nominally chosen permutation works throughout this window. The [calibration theorem and harmonic counterexample](science/calibration.md) explain both the guarantee and its boundary.
 
-## Relation to Collective Work Thresholds
+The bound is sharp to arbitrary fixed accuracy at the stated irrational scales. At $`C=1/4`$ it is 75%. An 80% target already separates symmetric transitions from longer cycles at that uncertainty.
 
-The [sister account, Collective-Work-Thresholds](https://github.com/GoGoKo699/Collective-Work-Thresholds), supplies the inherited **all-unitary converse without a logarithmic loss** for fixed finite energy lattices. Combining it with this repository's inherited **one-third construction** gives the sharp fixed-rational law above. The [attribution and hypothesis check](science/converses.md#corollary-4a-the-inherited-sharp-rational-bound) identify both contributions precisely.
+## How the controller works
 
-For preparation matched to the moving spectrum, a finite [entropy comparison](science/matched_detuning.md) additionally proves
+1. Group product states by their occupation counts. The [energy arithmetic](science/achievability.md#6-useful-rational-approximants) supplies integer changes of these counts that move very little energy.
+2. On the smaller irrational blocks, [join two paths through likely occupations](science/directed_cycles.md). The cycle crosses between the paths twice. Increasing the number of steps on each path reduces the loss from uncertainty. [Pairwise symmetry](science/symmetric_transitions.md) prevents this cancellation.
+3. On larger blocks, [select a displacement for each source type](science/typical_transport.md) using its nominal energy. Each destination has enough distinct states to accommodate all the assigned transfers. This gives an upper bound of order $`\delta^{-2}`$ at every nominal gap.
+
+These are fixed permutations of basis states. No measurement, feedback, thermal bath, catalyst or ancillary entropy sink is supplied. The cost is the number of jointly controlled copies. Gate synthesis, duration, preparation cost and [reliable work over repeated trials](science/interpretation.md#mean-work-and-repeated-batch-reliability) are separate questions. The constants may depend on the fraction and the scaled uncertainty. No uniform limit as $`f\to1`$ is assumed.
+
+## Results and proofs
+
+Start with the [scientific guide](science/README.md) or the [model and precise quantifiers](science/model.md). The [thermodynamic scale](science/thermodynamic_scale.md) explains why one copy has no extractable work and why [first activation](science/activation.md) is weaker than recovering a fixed fraction.
+
+The [all-unitary converse](science/converses.md) credits [Collective-Work-Thresholds](https://github.com/GoGoKo699/Collective-Work-Thresholds) for the fixed-lattice lower bound. For irrational spectra, extending the likelihood correction from likely occupations removes a logarithmic loss in the badly approximable case. The [primary-source comparison](references/RELATED_WORK.md) and [bibliography](references/references.bib) identify earlier results on collective work and finite-size arithmetic.
+
+The nominal rational law is a guarantee for the entire window. A particular [detuning of a harmonic gap](science/calibration.md#5-harmonic-resonance-an-exact-two-copy-boundary) can already allow two copies to recover a tenth. At the much smaller offset $`\nu\delta^{3/2}`$ with $`\nu>0`$ fixed, the [matched-detuning theorem](science/matched_detuning.md) shows that two copies give positive work yet recover a vanishing fraction. For that path the tenth-work threshold satisfies
 
 ```math
 N_{1/10}(\delta;2+\nu\delta^{3/2})=\Theta(\delta^{-2}),
 \qquad \beta,\nu>0.
 ```
 
-It compares work with the actual thermodynamic benchmark. First activation on this path occurs at two copies, but their recovered fraction vanishes. The known order-$`\delta`$ two-copy counterexample remains valid; these results do not assume a full detuning crossover law.
-
-## Scientific account
-
-Start with the [scientific guide](science/README.md). The proof is organized by its mathematical and physical dependencies:
-
-| Topic | Content |
-|---|---|
-| [Model and main results](science/model.md) | State family, allowed operations, resource, assumptions and complete theorem |
-| [Thermodynamic scale](science/thermodynamic_scale.md) | Equal-entropy Gibbs benchmark and its explicit quadratic coefficient |
-| [First activation](science/activation.md) | Exact inversion criterion and why first positive work occurs sooner |
-| [Achievability](science/achievability.md) | Exact type swaps, uniform Gaussian overlap and the one-third guarantee |
-| [All-unitary converses](science/converses.md) | Passive approximations and finite bounds that cover the optimum |
-| [Calibration](science/calibration.md) | A uniform uncertainty window and exact two-copy resonant boundaries |
-| [Matched detuning](science/matched_detuning.md) | Exact all-unitary entropy comparison, actual normalization and the order-$`\delta^{3/2}`$ path |
-| [Physical interpretation](science/interpretation.md) | Mechanism, mean-work fluctuations, resource accounting and open limits |
-| [Related work](references/RELATED_WORK.md) | What is inherited and how the joint-limit result differs from the closest results |
-
-Ergotropy, activation of nonthermal passive states, the equal-entropy Gibbs endpoint, collective extraction of a prescribed work fraction, and arithmetic effects in finite-size thermodynamics are established ideas. The contribution here is the specified **minimum-batch law in the joint near-equilibrium limit**, with explicit constructive recovery, all-unitary converses and a calibrated uncertainty statement. See the [primary-source comparison](references/RELATED_WORK.md) and [structured bibliography](references/references.bib).
-
 ## Learning route
 
-The educational anchor is **John Watrous, _The Theory of Quantum Information_ (Cambridge University Press, 2018)**, using §§4.3 and 5.1–5.2 on majorization, entropy, relative entropy and Pinsker's inequality. The [author's book page](https://jhwatrous.github.io/books-and-courses.html) provides the reading version.
-
-The [learning guide](learning/README.md) connects the [Watrous-to-project bridge](learning/ANCHOR_BRIDGE.md), the [30-milestone map](learning/MILESTONES.md), and the [scientific account](science/README.md). The bridge translates the book's notation and logarithm convention, works through a complete qutrit swap, and explains the extra thermodynamic, arithmetic and entropy-comparison steps. The [LLM reading guide](llms.txt) maps questions to the authoritative files.
+The [learning guide](learning/README.md) starts from John Watrous, *The Theory of Quantum Information* (Cambridge University Press, 2018), Sections 4.3 and 5.1–5.2. The [author's book page](https://jhwatrous.github.io/books-and-courses.html), [bridge](learning/ANCHOR_BRIDGE.md) and [30 milestones](learning/MILESTONES.md) connect majorization and relative entropy to the qutrit example. The [LLM guide](llms.txt) maps questions to the proofs.
 
 ## Numerical checks and reproduction
 
-![Finite-size checks for harmonic, golden-ratio and detuned spectra](verification/figures/work_scaling.png)
+Run the calibrated checks with Python 3.11 or later.
 
-The ordinate is the full unitary ergotropy divided by its asymptotic value. The harmonic cases compare matching $`n\delta^2`$. The golden-ratio cases compare two selected, corresponding continued-fraction windows at matching $`n\delta`$; no universal smooth crossover is inferred. The plotted detuning is order $`\delta`$ and is a separate limit from the order-$`\delta^{3/2}`$ theorem. Lines join computed points. See the [complete caption](verification/figures_caption.md) and [numerical report](verification/report.md).
+```bash
+python verification/calibrated_work.py
+```
 
-The calculation sorts the complete spectrum using exact integer multiplicities and certified orderings. Probabilities and work are numerical approximations. The supplied suite includes 28 checks against definition-level enumeration, thermal inputs and strict activation boundaries, plus 16 finite-size cases. These calculations support the proof's consistency and do not replace the analytic arguments.
-
-From the repository root, with Python 3.11 or later, NumPy and Matplotlib installed:
+The [verification guide](verification/README.md) explains the finite checks and their limits. The original full spectral optimization uses NumPy, with Matplotlib for the plot.
 
 ```bash
 python verification/ergotropy.py all --output-dir verification/data
 python verification/plot_results.py
 ```
 
-The [verification guide](verification/README.md) documents dependencies, arithmetic guarantees, rounding limitations and individual-case commands. The figure can also be downloaded as [PDF](verification/figures/work_scaling.pdf).
+![Finite-size work fractions for harmonic, golden-ratio and detuned spectra](verification/figures/work_scaling.png)
 
-## Scope
-
-The charged resource is the number of systems jointly controlled in one block. The state and Hamiltonian are supplied and known; the extraction uses a prescribed cyclic unitary with no bath, catalyst, discarded ancilla or feedback. Gate synthesis, duration, controller cost and reliable work over repeated batches require additional models. In particular, the faster mean-work block scaling does not establish a reduction in the total specimens needed for a reliable output. Recovery fractions above one third, removal of the irrational logarithmic gap and a full detuning crossover law remain outside the proved claim.
+The plot compares the optimum for each individually known gap with its own asymptotic benchmark. The golden-ratio samples use corresponding continued-fraction windows. The order-$`\delta`$ detuning in the last panel differs from the order-$`\delta^{3/2}`$ path. See the [caption](verification/figures_caption.md), [numerical report](verification/report.md) and [PDF figure](verification/figures/work_scaling.pdf).
 
 ## Contact
 
